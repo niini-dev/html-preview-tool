@@ -645,19 +645,6 @@
                 location.reload();
             };
         };
-        const text = "🐢"
-        document.fonts.load('56px "Noto Color Emoji"', text).then(() => {
-            const canvas = document.createElement("canvas");
-            canvas.width = 64; canvas.height = 64;
-            const ctx = canvas.getContext("2d");
-            ctx.font = '54px "Noto Color Emoji"';
-            ctx.textAlign = "center";
-            ctx.textBaseline = "middle";
-            ctx.fillText(text, 32, 36);
-            const fav = document.createElement("link");
-            const dataurl = canvas.toDataURL("image/png");
-            fav.rel = "icon"; fav.type = "image/png"; fav.href = dataurl; document.head.appendChild(fav);
-        });
         let kongokakuninnsuru = true;
 
         sandboxcheck.addEventListener("change", (e) => {
