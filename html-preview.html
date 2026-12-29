@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTMLプレビューサイト</title>
+    <meta name="description" content="HTMLプレビューサイトは、登録不要・完全無料・広告なしで、作成したHTMLをプレビューしたり保存したりできるツールです。">
+    <meta property="og:title" content="完全無料のHTMLプレビューサイト">
+    <meta property="og:description" content="HTMLプレビューサイトは、登録不要・完全無料・広告なしで、HTMLを即座にプレビュー・保存できるツールです。">
+    <meta property="og:type" content="website">
+    <meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Noto+Color+Emoji&family=Noto+Sans+JP:wght@100..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=download,code" />
+    <style>
+    :root {
+        --main-font: "Inter", "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Meiryo", "Noto Color Emoji", sans-serif;
+        --code--font: "JetBrains Mono", "Inter", "Noto Sans JP", "Noto Color Emoji", monospace, sans-serif;
+    }        
+        button,
+        input:not[type="checkbox"],
+        select,
+        textarea {
+            color: inherit;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        html,
+        body {
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            padding: 0;
+            margin: 0;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        textarea {
+            font-family: var(--code--font);
+            width: 50%;
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            font-variant-ligatures: none;
+            max-width: calc(100% - 5px);
+            font-size: 15px;
+            resize: vertical;
+            position: relative;
+            border-radius: 8px;
+            left: 0;
+            top: 0;
+            height: 354px;
+            min-height: 217px;
+            white-space: pre;
+            overflow: auto;
+            max-height: 517px;
+        }
+
+        .code-font {
+            font-family: var(--code--font);
+        }
+
+        textarea::selection {
+            background-color: rgba(56, 139, 253, 0.35);
+            color: inherit;
+        }
+
+        .pr {
+            width: fit-content;
+            white-space: nowrap;
+            height: 30px;
+            font-size: 100%;
+            background-color: rgb(246, 246, 246);
+            border-radius: 8px;
+            border-color: gray;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .pr:hover {
+            background-color: rgb(201, 201, 201);
+        }
+
+        p {
+            font-size: 15px;
+        }
+
+        .button {
+            display: inline-block;
+            border: 1px solid gray;
+            font-size: 100%;
+            background-color: rgb(246, 246, 246);
+            border-radius: 8px;
+            text-align: center;
+            vertical-align: middle;
+            line-height: 28px;
+            width: 100px;
+            height: 30px;
+            transform: scale(0.85);
+            box-sizing: border-box;
+        }
+
+        summary {
+            user-select: none;
+            font-size: 17px;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+        }
+
+        summary {
+            cursor: pointer;
+            display: flex;
+            list-style: none;
+            font-size: 18px;
+        }
+
+        summary .arrow {
+            transition: transform 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        details[open] summary::before {
+            transform: rotate(90deg);
+        }
+
+        summary::before {
+            content: "";
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%3E%3Cpath%20d%3D%27M8%205v14l11-7z%27%2F%3E%3C%2Fsvg%3E");
+            background-size: contain;
+            background-repeat: no-repeat;
+            transition: transform 0.3s ease;
+        }
+
+        :root {
+            interpolate-size: allow-keywords;
+        }
+
+        details::details-content {
+            height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transition:
+                height 0.25s cubic-bezier(0.4, 0, 0.2, 1),
+                opacity 0.2s ease,
+                content-visibility 0.25s allow-discrete;
+        }
+
+        details[open]::details-content {
+            height: auto;
+            opacity: 1;
+        }
+
+        input {
+            width: 130px;
+            font-size: 20px;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            height: fit-content;
+        }
+
+        .d {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .a {
+            font-weight: bold;
+            border-bottom: 2px solid black;
+            background-color: rgba(180, 234, 255, 0.5);
+            border-radius: 8px;
+
+        }
+
+        .profile {
+            background-color: whitesmoke;
+            width: calc(100% - 10px);
+            height: auto;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            max-width: 700px;
+            position: relative;
+            flex-direction: column;
+            margin-top: 50px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 20px 2px rgba(0, 0, 0, 0.3)
+        }
+
+        #profiletitle {
+            position: relative;
+            left: 0px;
+            top: -12px;
+            font-size: 20px;
+        }
+
+        #profiletable {
+            width: 100%;
+            table-layout: fixed;
+            left: 0px;
+            font-size: 18px;
+            border-collapse: collapse;
+            border: 2px solid black;
+        }
+
+        th,
+        td {
+            border: 2px solid black;
+            padding: 10px 14px;
+            word-break: break-word;
+            width: 50%;
+        }
+
+        th {
+            background-color: rgb(248, 248, 248);
+        }
+
+        td {
+            background-color: white;
+        }
+
+        #i {
+            position: absolute;
+            display: flex;
+            top: 140px
+        }
+
+        a {
+            color: rgb(81, 154, 255);
+        }
+
+        
+
+
+        #setsumeisuruyo {
+            font-size: 20px;
+        }
+
+
+        #js {
+            position: fixed;
+            background-color: rgba(0, 0, 0, 0.5);
+            left: 0px;
+            top: 0px;
+            width: 100vw;
+            height: 100vh;
+            z-index: 10000;
+        }
+
+        #jsnonaka {
+            position: relative;
+            left: 50%;
+            right: 50dvw;
+            top: 50dvh;
+            transform: translate(-50%, -50%);
+            background-color: white;
+            width: 80dvw;
+            height: 60dvh;
+            max-width: 800px;
+            max-height: 500px;
+            border-radius: 10px;
+            border: 2px solid black;
+            overflow-y: auto;
+            padding: 5px;
+        }
+
+        #html {
+            display: flex;
+            align-items: stretch;
+            width: calc(100% - 10px);
+            left: 50%;
+            transform: translateX(-50%);
+            box-sizing: border-box;
+            height: fit-content;
+            margin-bottom: 20px;
+            position: relative;
+            margin-top: 20px;
+            background: none;
+            box-shadow: 0 0 10px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        #previe {
+            width: 50%;
+            right: 0;
+            top: 0;
+            display: block;
+            height: auto;
+            min-height: 217px;
+            max-height: 517px;
+            box-sizing: border-box;
+            border: 2px solid black;
+        }
+
+        *:focus-visible:not(input, textarea) {
+            outline: 4px solid #005fcc;
+            outline-offset: 4px;
+            border-radius: 8px;
+            box-shadow: 0 0 4px 10px rgba(0, 0, 0, 0.3);
+            box-sizing: border-box;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            font-family: var(--main-font)
+        }
+
+        #main-card {
+            position: relative;
+            width: 85vw;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: rgb(244, 244, 244);
+            box-shadow: 0 0 20px 5px rgba(0, 0, 0, 0.3);
+            margin-top: 70px;
+            margin-bottom: 70px;
+            border-radius: 8px;
+            padding-left: 8px;
+            padding-right: 8px;
+        }
+
+        .code {
+            background-color: rgb(225, 225, 225);
+            font-family: var(--code--font);
+            border-radius: 8px;
+            padding: 3px;
+        }
+
+        @media (max-width: 768px) {
+            #main-card {
+                width: 100%;
+                border-radius: 0;
+                padding-left: 10px;
+                padding-right: 10px;
+                margin-top: 0;
+                left: 0;
+                transform: none;
+            }
+
+            .d {
+                flex-wrap: wrap;
+            }
+
+            #html {
+                width: 100%;
+                margin-left: 0;
+                left: 0;
+                transform: none;
+                flex-direction: column;
+            }
+
+            textarea,
+            #previe {
+                width: 100%;
+                max-width: 100%;
+                margin: 0;
+            }
+        }
+
+        #code-text {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 30px;
+            color: #1f1f1f;
+        }
+
+        label {
+            cursor: pointer;
+        }
+
+        input[type="checkbox"] {
+            display: inline-block;
+            width: auto;
+            margin: 0 6px 0 0;
+        }
+
+        label {
+            display: inline-flex;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        button:disabled {
+            cursor: not-allowed;
+        }
+
+        hr {
+            border: none;
+            height: 2px;
+            background-color: #808080;
+            border-radius: 9999px;
+        }
+
+        .material-symbols-outlined {
+            user-select: none;
+            -moz-user-select: none;
+            -webkit-user-select: none;
+            -webkit-user-drag: none;
+            -webkit-user-drag: none;
+            font-size: 1.5em;
+            vertical-align: -0.15em;
+        }
+
+        #code-text {
+            font-size: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="main-card">
+        <h1>HTMLプレビューサイト</h1>
+        <p>コードをペーストするだけで簡単にリアルタイムでHTMLのプレビューができ、そのまま<span
+                class="code">.html</span>形式で保存もできるサイトです。<br>完全に無料で利用でき、データは外部に送られません。<br>入力したデータは即座に保存されるので、また開いたときにも復元されます。
+        </p>
+        <h2 id="code-text"><span class="material-symbols-outlined">code</span>コード</h2>
+        <button class="pr" onclick="pastesuru()">クリップボードから貼り付ける</button>
+        <label><input type="checkbox" id="sandbox">サンドボックスなしで実行</label>
+        <div id="html">
+            <textarea spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" wrap="off"
+                placeholder="ここにHTMLコードを入力するか貼り付けて(Ctrl + V)ください。">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;ja&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&comma; initial-scale=1.0&quot;&gt;
+    &lt;title&gt;サンプル&lt;&sol;title&gt;
+&lt;&sol;head&gt;
+&lt;body&gt;
+    &lt;h1&gt;サンプルページ&lt;&sol;h1&gt;
+    &lt;p&gt;HTMLプレビューサイトのサンプルページです。&lt;&sol;p&gt;
+&lt;&sol;body&gt;
+&lt;&sol;html&gt;</textarea>
+            <iframe id="previe" sandbox="allow-scripts"></iframe>
+        </div>
+
+        <button onclick="preview()" class="pr" title="新しいタブでプレビュー"><svg xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 40 40" height="25px" width="25px" fill="#1f1f1f">
+                <path
+                    d="M7.78,35q-1.12,0-1.95-0.83T5,32.22V7.78Q5,6.65 5.83,5.83T7.78,5H19.42V7.78H7.78V32.22H32.22V20.58H35V32.22q0,1.12-0.83,1.95T32.22,35H7.78ZM16,25.97L14.06,24L30.28,7.78H22.19V5H35V17.81H32.22V9.75L16,25.97Z" />
+            </svg>新しいタブでプレビュー</button>
+        <div class="d">
+            <input type="text" value="index" id="name"><span class="code-font">.html</span>
+            <button class="pr" onclick="save()"><span class="material-symbols-outlined">download</span>HTMLを保存</button>
+        </div>
+        <hr>
+        <h2>よくある質問(Q&A)</h2>
+        <div id="yokuarushitsumon">
+            <details>
+                <summary>Q. <span class="button">プレビュー</span>を押してもプレビュー画面を開けません。</summary>
+                <p>A. <span
+                        class="a">ブラウザの「ポップアップブロック」機能が働いている可能性があります。</span>アドレスバーの右端に表示されるポップアップブロックのアイコンをクリックし、このサイトのポップアップを「常に許可」に設定してください。
+                </p>
+            </details>
+            <details>
+                <summary>Q. 新しいタブのURLを公開してしまいました。サイトは他の人に見られますか。</summary>
+                <p>A. <span class="a">見られません。</span>そのURLは一時的なもので、新しくプレビューしたり、もとのサイトをリロードしたりすると削除されます。</p>
+            </details>
+        </div>
+        <button onclick="clearcookie()" id="removecookie" class="pr"
+            style="background-color: rgb(251, 129, 129);">すべての保存されたデータを削除</button>
+        <noscript>
+            <div id="js">
+                <div id="jsnonaka">
+                    <h1>エラー<br>このサイトを使うにはJavascriptが必要です。</h1>
+                    <p>ブラウザの設定からJavascriptを有効にしてリロードしてください。 <br>左上のマークから[サイトの設定] → [Javascript]を[許可（デフォルト）] に設定してください。
+                    </p>
+                    <h2>やり方(ChromeとEdge共通)</h2>
+                    <p>1. <svg style="transform: translateY(7px);" xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 40 40" height="30px" width="30px" fill="#1f1f1f">
+                            <path
+                                d="M17.97,35V25.42h2.78v3.42H35v2.78H20.75V35H17.97ZM5,31.61V28.83H15.19v2.78H5Zm7.42-6.83V21.39H5V18.61h7.42V15.17h2.78v9.61H12.42Zm5.56-3.39V18.61H35v2.78H17.97Zm6.83-6.81V5h2.78V8.39H35v2.78H27.58v3.42H24.81ZM5,11.17V8.39H22.03v2.78H5Z" />
+                        </svg>(Edgeは<svg style="transform: translateY(7px);" xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 40 40" height="30px" width="30px" fill="#1f1f1f">
+                            <path
+                                d="M9.44,36.67q-1.15,0-1.96-0.82T6.67,33.89V16.28q0-1.15 0.82-1.96T9.44,13.5h2.5V9.72q0-3.34 2.36-5.7T20,1.67t5.7,2.36t2.35,5.7V13.5h2.5q1.15,0 1.96,0.82t0.82,1.96V33.89q0,1.15-0.82,1.96t-1.96,0.82H9.44Zm0-2.78H30.56V16.28H9.44V33.89ZM22.3,27.39q0.95-0.94 0.95-2.26q0-1.29-0.96-2.3T20,21.83T17.7,22.84t-0.95,2.31t0.96,2.24T20,28.33t2.29-0.94ZM14.72,13.5H25.28V9.72q0-2.2-1.54-3.74T20,4.44T16.26,5.98T14.72,9.72V13.5ZM9.44,33.89V16.28V33.89Z" />
+                        </svg>)アイコンをクリック</p>
+                    <p>2. [サイトの設定]を開く</p>
+                    <p>3. Javascriptを[許可（デフォルト）]にする</p>
+                    <p>4. このページをF5キーで再読み込み</p>
+                </div>
+            </div>
+        </noscript>
+        <hr>
+        <div class="profile">
+            <p id="profiletitle">&#x1F6E0;&#xFE0F;開発者のプロフィール</p>
+            <table id="profiletable" style="margin-bottom: 50px;">
+                <tr>
+                    <th>ニックネーム</th>
+                    <td>にいに</td>
+                </tr>
+                <tr>
+                    <th>趣味</th>
+                    <td>🎮ゲーム</td>
+                </tr>           
+                
+                
+                <tr>
+                    <th>好きな食べ物</th>
+                    <td>🍎りんご、🍍パイナップル</td>
+                </tr>
+            </table>
+        </div>
+
+        <a href="https://niini-dev.github.io" rel="noopener noreferrer">🏠️ツール一覧に戻る</a>
+
+
+    </div>
+    <script>
+        const sandboxcheck = document.getElementById("sandbox")
+        const nameinput = document.getElementById("name");
+        const textarea = document.querySelector("textarea");
+        const iframe = document.getElementById("previe");
+        function save() {
+
+            let name = "";
+            if (nameinput.value === "") {
+                name = "無題.html";
+            } else {
+                name = nameinput.value + ".html";
+            }
+            const value = textarea.value;
+
+            const blob = new Blob([value], { type: 'text/html;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+
+            const a = document.createElement('a');
+            a.href = url;
+            a.style.position = "fixed";
+            a.style.left = "-9999px";
+            a.download = name;
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(() => {
+                a.remove();
+                URL.revokeObjectURL(url);
+            }, 1000);
+
+        };
+        let maenitsukuttaURL = null;
+        const INDENT = '    ';
+        const INDENT_SIZE = INDENT.length;
+
+        textarea.addEventListener('keydown', (e) => {
+            const start = textarea.selectionStart;
+            const end = textarea.selectionEnd;
+            const value = textarea.value;
+            if (e.key === 'Tab') {
+                e.preventDefault();
+                textarea.value = value.substring(0, start) + INDENT + value.substring(end);
+                textarea.selectionStart = textarea.selectionEnd = start + INDENT_SIZE;
+            }
+            else if (e.key === 'Backspace' && start === end) {
+                const before = value.substring(start - INDENT_SIZE, start);
+                if (before === INDENT) {
+                    e.preventDefault();
+                    textarea.value = value.substring(0, start - INDENT_SIZE) + value.substring(end);
+                    textarea.selectionStart = textarea.selectionEnd = start - INDENT_SIZE;
+                }
+            }
+            else if (e.key === 'ArrowLeft' && start === end && !e.shiftKey) {
+                const before = value.substring(start - INDENT_SIZE, start);
+                if (before === INDENT) {
+                    e.preventDefault();
+                    textarea.selectionStart = textarea.selectionEnd = start - INDENT_SIZE;
+                }
+            }
+            else if (e.key === 'ArrowRight' && start === end && !e.shiftKey) {
+                const after = value.substring(start, start + INDENT_SIZE);
+                if (after === INDENT) {
+                    e.preventDefault();
+                    textarea.selectionStart = textarea.selectionEnd = start + INDENT_SIZE;
+                }
+            }
+        });
+        function preview() {
+            if (maenitsukuttaURL) {
+                URL.revokeObjectURL(maenitsukuttaURL);
+            };
+            const html = textarea.value;
+            const blob = new Blob([html], { type: 'text/html' });
+            const urltext = URL.createObjectURL(blob);
+
+            maenitsukuttaURL = urltext;
+            const windowdayo = window.open(urltext, "_blank")
+        };
+        async function pastesuru() {
+            try {
+                const text = await navigator.clipboard.readText();
+                textarea.value = text;
+                iframe.srcdoc = text;
+                localStorage.setItem("saved_html_code", text);
+            } catch (error) {
+                alert("ペーストが拒否されました。エラー: " + error);
+            };
+
+        };
+
+
+        let updateTimer = null;
+
+        textarea.addEventListener("input", () => {
+            clearTimeout(updateTimer);
+            updateTimer = setTimeout(() => {
+                const code = textarea.value;
+                iframe.srcdoc = code;
+                localStorage.setItem("saved_html_code", code);
+            }, 300);
+        });
+
+        window.addEventListener("DOMContentLoaded", () => {
+            const saved = localStorage.getItem("saved_html_code");
+            if (saved) {
+                textarea.value = saved;
+                iframe.srcdoc = saved;
+
+            } else {
+                iframe.srcdoc = textarea.value;
+            };
+        })
+
+        function clearcookie() {
+            if (confirm("本当にすべてのデータを初期化しますか？")) {
+                localStorage.clear();
+                alert("すべてのデータを初期化しました。");
+                location.reload();
+            };
+        };
+        const text = "🐢"
+        document.fonts.load('56px "Noto Color Emoji"', text).then(() => {
+            const canvas = document.createElement("canvas");
+            canvas.width = 64; canvas.height = 64;
+            const ctx = canvas.getContext("2d");
+            ctx.font = '54px "Noto Color Emoji"';
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(text, 32, 36);
+            const fav = document.createElement("link");
+            const dataurl = canvas.toDataURL("image/png");
+            fav.rel = "icon"; fav.type = "image/png"; fav.href = dataurl; document.head.appendChild(fav);
+        });
+        let kongokakuninnsuru = true;
+
+        sandboxcheck.addEventListener("change", (e) => {
+            if (e.target.checked) {
+                if (!kongokakuninnsuru || confirm("本当にサンドボックスなしで実行しますか？\n信頼できないHTMLコードを実行すると、このページ自体が書き換えられたり、保存データが操作されたりする危険があります。自己責任です。この設定をよく知らない場合はオンにしないでください。")) {
+                    kongokakuninnsuru = false;
+                    iframe.removeAttribute("sandbox");
+                    iframe.srcdoc = textarea.value;
+                } else {
+                    e.target.checked = false;
+                }
+            } else {
+                iframe.setAttribute("sandbox", "allow-scripts");
+                iframe.srcdoc = textarea.value;
+            }
+        });
+
+    </script>
+</body>
+
+</html>
