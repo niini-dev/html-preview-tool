@@ -468,9 +468,15 @@
         const textarea = document.querySelector("textarea");
         const iframe = document.getElementById("previe");
         function save() {
-
-            let name = "";
-            if (nameinput.value === "") {
+            
+            let name = nameinput.value;
+           
+            if (name === "\\reverse") {
+                document.body.style.transition = "transform ease 0.8s";
+                document.body.style.transform = "rotate(180deg)";
+                return;
+            }else{
+                 if (nameinput.value === "") {
                 name = "無題.html";
             } else {
                 name = nameinput.value + ".html";
@@ -491,7 +497,7 @@
                 a.remove();
                 URL.revokeObjectURL(url);
             }, 1000);
-
+            }
         };
         let maenitsukuttaURL = null;
         const INDENT = '    ';
