@@ -473,7 +473,7 @@
            
             if (name === "\\reverse") {
                 document.body.style.transition = "transform ease 0.8s";
-                document.body.style.transform = "rotate(180deg)";
+                 document.body.style.transform = document.body.style.transform === "rotate(180deg)" ? "" : "rotate(180deg)";
                 return;
             }else{
                  if (nameinput.value === "") {
